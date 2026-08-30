@@ -11,3 +11,4 @@ This blog is part of my engineering portfolio and contains deep technical write-
 ### Featured Articles
 - OAuth 2.0 Token Exchange — Part 1
 - OAuth 2.0 Token Exchange — Part 2
+- Resource Indicators for API Security

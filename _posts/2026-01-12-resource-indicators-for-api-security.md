@@ -3,6 +3,7 @@ layout: post
 title: "Resource Indicators for API Security"
 categories: [oauth2, iam, security]
 ---
+<h1 data-typewriter data-speed="40">Resource Indicators for API Security</h1><span class="cursor"></span>
 
 A protected **resource** (or resource server) is an **API** or **service** that hosts protected data and acts as the recipient and validator of an access token. While the token is presented by a client—such as a **Single-Page Application (SPA)**—the resource itself is the backend service being accessed. When using **Resource Indicators** (RFC 8707), the client explicitly identifies the target service so the authorization server can restrict the access token's audience. The receiving service then validates that its own identifier is present in the token's audience claim, preventing the token from being accepted by unintended services.
 

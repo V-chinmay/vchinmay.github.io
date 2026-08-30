@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+  {%- include head.html -%}
+
+  <body>
+
+    {%- include header.html -%}
+
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        {{ content }}
+      </div>
+    </main>
+
+    {%- include footer.html -%}
+
+    <!-- Typewriter Runtime -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("[data-typewriter]").forEach((el) => {
+          const text = el.getAttribute("data-text") || el.innerText;
+          const speed = parseInt(el.getAttribute("data-speed"), 10) || 55;
+          el.innerText = "";
+          el.style.visibility = "visible";
+
+          let i = 0;
+          function typeChar() {
+            if (i < text.length) {
+              el.innerText += text.charAt(i);
+              i++;
+              setTimeout(typeChar, speed + (Math.random() * 25 - 10));
+            }
+          }
+          typeChar();
+        });
+      });
+    </script>
+  </body>
+</html>

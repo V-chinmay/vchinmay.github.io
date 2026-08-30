@@ -85,3 +85,19 @@ Ways resource indicators would facilitate **Coarse-Grained Authorization (CGA) a
 - **Perimeter Boundary Check (Audience Verification):** When an incoming request reaches the gateway (e.g., `GET /orders/123`), the gateway inspects the access token's `aud` claim. If `aud` does not match the target service's base URI (`https://orders.example.com/`), the gateway terminates the request immediately with an `HTTP 401 Unauthorized` or `HTTP 403 Forbidden`.
 - **Decoupling Gateway from Business Logic:** The gateway does not need to know object-level relationships (such as whether `user_A` owns `order_123`). It strictly verifies coarse properties: _Is this token intended for this API (`aud`), is it expired (`exp`), and does it carry the required high-level permissions (`scope`)?_
 - **Early Rejection of Compromised/Pivot Tokens:** If a malicious caller attempts to replay a token minted for the Contacts or Calendar service against the Billing or Orders API, the gateway blocks the request at the perimeter, saving backend microservices from unnecessary load and potential token leakage.
+
+---
+
+## What’s Next?
+
+This article covered the fundamentals, architectural limitations of scope-only designs, and primary use cases for Resource Indicators (RFC 8707).
+
+In an upcoming **Part 2 (Advanced Follow-up)**, we’ll dive deeper into:
+
+- Structure of `/authorize` and `/token` requests with `resource` parameters
+- Token minting, validation, and audience matching mechanics
+- Full end-to-end authorization grant flows across multiple resources
+- Protocol traces and interactions with Token Exchange (RFC 8693)
+
+*Stay tuned — Part 2 will be published soon!*
+
